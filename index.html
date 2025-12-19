@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundo Pet</title>
+
+  <link rel="stylesheet" href="./src/styles/global.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,700;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container">
+    <img src="./src/assets/logo.svg" alt="Mundo Pet" class="logo" />
+
+    <header>
+      <h1>Sua agenda</h1>
+      <p>Aqui você pode ver todos os clientes e serviços agendados para hoje.</p>
+
+      <div class="form-control">
+        <div class="form-control-input">
+          <i>
+            <img src="./src/assets/calendar.svg" alt="Calendário" />
+          </i>
+
+          <input type="date" id="date" name="date" />
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="schedule-period">
+        <header>
+          <img src="./src/assets/sun-fog.svg" alt="Manhã" />
+          <strong>Manhã</strong>
+          <span>09h-12h</span>
+        </header>
+
+        <ul role="list" id="period-morning" class="period">
+          <li>
+            <span>09:00</span>
+
+            <p class="name">
+              <strong>Thor</strong>
+              / Fernanda Costa
+            </p>
+
+            <p class="service">Vacinação</p>
+
+            <p class="cancel-schedule">Remover agendamento</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="schedule-period">
+        <header>
+          <img src="./src/assets/cloud-sun.svg" alt="Tarde" />
+          <strong>Tarde</strong>
+          <span>13h-18h</span>
+        </header>
+
+        <ul role="list" id="period-afternoon" class="period"></ul>
+      </section>
+
+      <section class="schedule-period">
+        <header>
+          <img src="./src/assets/moon.svg" alt="Noite" />
+          <strong>Noite</strong>
+          <span>19h-21h</span>
+        </header>
+
+        <ul role="list" id="period-night" class="period"></ul>
+      </section>
+    </main>
+
+    <div class="new-schedule">
+      <button id="new-schedule" class="btn">Novo agendamento</button>
+    </div>
+  </div>
+</body>
+
+</html>
