@@ -12,5 +12,5 @@ export async function scheduleDays() {
 
   renderSchedules({ dailySchedules })
 
-  hoursLoad({ date })
+  hoursLoad({ date, dailySchedules })
 }

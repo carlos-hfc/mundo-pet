@@ -4,17 +4,20 @@ import { openingHours } from "../../utils/opening-hours"
 
 const hours = document.getElementById("hours")
 
-export function hoursLoad({ date }) {
+export function hoursLoad({ date, dailySchedules }) {
   hours.replaceChildren()
+
+  const unavailableHours = dailySchedules.map(schedule => schedule.hour)
   
   const opening = openingHours.map(hour => {
     const [scheduleHour] = hour.split(":")
 
     const isHourPast = dayjs(date).add(scheduleHour, "hour").isBefore(dayjs())
+    const available = !unavailableHours.includes(hour) && !isHourPast
 
     return {
       hour,
-      available: !isHourPast
+      available
     }
   })
 
