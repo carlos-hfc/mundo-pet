@@ -26,10 +26,10 @@
       <div class="form-control">
         <div class="form-control-input">
           <i>
-            <img src="./src/assets/calendar.svg" alt="Calendário" />
+            <img src="./src/assets/calendar.svg">
           </i>
 
-          <input type="date" id="date" name="date" />
+          <input type="date" id="date-schedule" name="date-schedule" />
         </div>
       </div>
     </header>
@@ -82,7 +82,107 @@
     <div class="new-schedule">
       <button id="new-schedule" class="btn">Novo agendamento</button>
     </div>
+
+    <dialog id="modal" closedby="any" aria-labelledby="dialog-title" aria-describedby="dialog-description"
+      class="dialog">
+      <button id="close-modal" aria-label="Fechar modal">
+        <img src="./src/assets/close.svg" alt="" />
+      </button>
+
+      <header class="dialog-header">
+        <h2 id="dialog-title" class="dialog-title">Agende um atendimento</h2>
+        <p id="dialog-description" class="dialog-description">Preencha os dados do cliente para realizar o agendamento:
+        </p>
+      </header>
+
+      <form class="dialog-form">
+        <div class="form-control">
+          <label for="guardian-name">Nome do tutor</label>
+
+          <div class="form-control-input">
+            <i>
+              <img src="./src/assets/user.svg" />
+            </i>
+
+            <input type="text" id="guardian-name" name="guardian-name" placeholder="Helena Souza" />
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label for="pet-name">Nome do pet</label>
+
+          <div class="form-control-input">
+            <i>
+              <img src="./src/assets/pet-paw.svg" />
+            </i>
+
+            <input type="text" id="pet-name" name="pet-name" placeholder="Cheddar" />
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label for="phone">Telefone</label>
+
+          <div class="form-control-input">
+            <i>
+              <img src="./src/assets/phone.svg" />
+            </i>
+
+            <input type="phone" id="phone" name="phone" placeholder="(00) 00000-0000" />
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label for="service">Descrição do serviço</label>
+
+          <div class="form-control-input">
+            <textarea id="service" name="service"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-control">
+            <label for="date">Data</label>
+
+            <div class="form-control-input">
+              <i>
+                <img src="./src/assets/calendar.svg" />
+              </i>
+
+              <input type="date" id="date" name="date" />
+            </div>
+          </div>
+
+          <div class="form-control">
+            <label for="hour">Hora</label>
+
+            <div class="form-control-input">
+              <i>
+                <img src="./src/assets/clock.svg" />
+              </i>
+
+              <input type="time" id="hour" name="hour" />
+            </div>
+          </div>
+        </div>
+
+        <button class="btn">Agendar</button>
+      </form>
+    </dialog>
   </div>
+
+  <script>
+    const modal = document.getElementById("modal")
+    const closeModal = document.getElementById("close-modal")
+
+    document.getElementById("new-schedule").addEventListener("click", () => {
+      modal.showModal()
+    })
+
+    closeModal.addEventListener("click", () => {
+      modal.close()
+    })
+  </script>
 </body>
 
 </html>
