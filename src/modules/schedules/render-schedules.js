@@ -6,6 +6,10 @@ const night = document.getElementById("period-night")
 
 export async function renderSchedules({ dailySchedules }) {
   try {
+    morning.replaceChildren()
+    afternoon.replaceChildren()
+    night.replaceChildren()
+
     dailySchedules.forEach(schedule => {
       const item = document.createElement("li")
       const time = document.createElement("span")

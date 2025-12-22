@@ -1,8 +1,10 @@
 import dayjs from "dayjs"
 
+import { scheduleDays } from "../schedules/load"
 import { createSchedule } from "../../services/create-schedule"
-
+import { listSchedulesByDay } from "../../services/list-schedules-by-day"
 import { formatPhone } from "../../utils/format-phone"
+import { hoursLoad } from "./hours-load"
 
 const form = document.querySelector("form")
 const selectedDate = document.getElementById("date-schedule")
@@ -29,6 +31,12 @@ phone.oninput = () => {
   phone.value = formatPhone(value)
 }
 
+date.oninput = async () => {
+  const dailySchedules = await listSchedulesByDay({ date: date.value })
+
+  hoursLoad({ date: date.value, dailySchedules })
+}
+
 form.onsubmit = async event => {
   event.preventDefault()
 
@@ -48,6 +56,17 @@ form.onsubmit = async event => {
     }
 
     await createSchedule(payload)
+
+    await scheduleDays()
+
+    guardianName.value = ""
+    petName.value = ""
+    phone.value = ""
+    service.value = ""
+    date.value = ""
+    hour.value = ""
+
+    date.value = today
   } catch (error) {
     console.log("submit", error)
   }

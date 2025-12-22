@@ -9,6 +9,8 @@ export async function createSchedule({ id, guardianName, petName, phone, service
       },
       body: JSON.stringify({ id, guardianName, petName, phone, service, date, hour })
     })
+
+    alert("Agendamento realizado com sucesso!")
   } catch (error) {
     console.log("create-schedule", error)
   }
